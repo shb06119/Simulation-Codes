@@ -1,7 +1,7 @@
 # Simulation-Code (No missing-data)
 This is the code for the conditional poisson regression model based simulation which generates 20 datasets. Note that the original data includes two regions which have observational error. In particular, the region 57 and 86 have missing death counts for 2015-2017 and 2017, respectively. Therefore, we exclude year 2015-2017 from the 57th region and 2015 from the 86th region. Due to this treatment, simulating death count differs by region. This is why we need to carefully consider data-generating code. By the way, this code creates data for 2019-2022, thereby no need to consier missing data. However, we will consider the above missing data case after this.
 
-```{r, warning=FALSE, message=FALSE}
+```r
 library(sf); library(gnm); library(data.table); library(lubridate); library(dplyr)
 library(ggplot2); library(spdep); library(fields); library(leaflet)  
 library(metafor); library(R2jags); library(parallel); library(devtools)
@@ -11,7 +11,7 @@ library(spdep)
 library(spatialreg)
 ```
 
-```{r}
+```r
 a <- fread("/Users/nani13143553/Desktop/beta.csv")[,-1]
 b <- fread("/Users/nani13143553/Desktop/u.csv")[,-1]
 
@@ -88,7 +88,7 @@ death247_FINAL$O3_8H_lag0 = death247_FINAL$O3_8H_lag0/10
 data_2021 <- subset(death247_FINAL, year == 2021)
 ```
 
-```{r, warning=FALSE}
+```r
 beta1 = 0.5; beta2 = -0.01
 
 adjmatrix <- data.frame(fread("/Users/nani13143553/Desktop/Final2 Simulation/adj mat bi (1).csv", header = TRUE)[,-1])
